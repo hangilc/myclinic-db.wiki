@@ -31,3 +31,13 @@ mysqldump myclinic --master-data >dump.sql
 ```
 
 ``--master-data`` オプションで、``change master to`` ステートメントが追加される。
+
+### ５．スナップショットのスレイブへのアップロード
+
+上記の dump.sql をスレイブのあるマシンに移行させ、スレイブで以下を実行。 ``change master to`` も実行するので、``root`` で実行。
+
+```
+mysql -u root -p myclinic <dump.sql
+```
+
+
