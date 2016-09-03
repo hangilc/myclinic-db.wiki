@@ -21,16 +21,14 @@ server-id はネットワーク内でユニークなものに。変更後、再�
 
 ```
 flush tables with read lock  #現在のセッションが終了するまで、ロックされる
-show master status\G         #Position:... を取得する
+show master status\G         #File:..., Position:... を取得する
 ```
 
 ### ４．スナップショットの作成
 
 ```
-mysqldump myclinic --master-data >dump.sql
+mysqldump myclinic >dump.sql
 ```
-
-``--master-data`` オプションで、``change master to`` ステートメントが追加される。
 
 ### ５．スナップショットのスレイブへのアップロード
 
@@ -39,5 +37,24 @@ mysqldump myclinic --master-data >dump.sql
 ```
 mysql -u root -p myclinic <dump.sql
 ```
+
+### ６．スレイブのスタート
+
+スレイブで以下を ``root`` で実行。
+
+```
+change master to
+master_host='192.168....',
+master_user='...',
+master_password='...',
+master_log_file='...',
+master_log_pos=...;
+
+start slave
+
+show slave status\G
+
+```
+
 
 
