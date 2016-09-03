@@ -27,7 +27,7 @@ show master status\G         #File:..., Position:... を取得する
 ### ４．スナップショットの作成
 
 ```
-mysqldump myclinic >dump.sql
+mysqldump --databases myclinic intraclinci >dump.sql
 ```
 
 ### ５．スナップショットのスレイブへのアップロード
