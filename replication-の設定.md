@@ -17,3 +17,17 @@ server-id=2
 
 server-id はネットワーク内でユニークなものに。変更後、再起動。
 
+### ３．マスタバイナリログの位置の取得
+
+```
+flush tables with read lock  #現在のセッションが終了するまで、ロックされる
+show master status\G         #Position:... を取得する
+```
+
+### ４．スナップショットの作成
+
+```
+mysqldump myclinic --master-data >dump.sql
+```
+
+``--master-data`` オプションで、``change master to`` ステートメントが追加される。
