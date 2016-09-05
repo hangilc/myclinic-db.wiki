@@ -29,7 +29,7 @@ show master status\G         #File:..., Position:... を取得する
 ### ４．スナップショットの作成
 
 ```
-mysqldump --databases myclinic intraclinci >dump.sql
+mysqldump --default-character-set=utf8 --databases myclinic intraclinci >dump.sql
 ```
 
 ### ５．スナップショットのスレイブへのアップロード
@@ -37,7 +37,7 @@ mysqldump --databases myclinic intraclinci >dump.sql
 上記の dump.sql をスレイブのあるマシンに移行させ、スレイブで以下を実行。 
 
 ```
-mysql -u root -p myclinic <dump.sql
+mysql -u root -p myclinic --default-character-set=utf8 <dump.sql
 ```
 
 ### ６．スレイブのスタート
